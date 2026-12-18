@@ -1,0 +1,81 @@
+{
+  "model_name": "TelcoChurn-LogisticRegression",
+  "model_version": "1.0.0",
+  "hyperparameters": {
+    "model_type": "LogisticRegression",
+    "C": 0.5,
+    "penalty": "l1",
+    "solver": "liblinear",
+    "class_weight": null,
+    "max_iter": 1000,
+    "random_state": 42
+  },
+  "test_rows": 1409,
+  "selected_threshold": 0.3,
+  "metrics_at_0_50": {
+    "threshold": 0.5,
+    "tp": 206,
+    "tn": 922,
+    "fp": 113,
+    "fn": 168,
+    "accuracy": 0.8006,
+    "precision": 0.6458,
+    "recall": 0.5508,
+    "specificity": 0.8908,
+    "f1_score": 0.5945,
+    "roc_auc": 0.8426,
+    "pr_auc": 0.6369,
+    "fpr": 0.1092,
+    "fnr": 0.4492,
+    "balanced_accuracy": 0.7208,
+    "mcc": 0.466
+  },
+  "metrics_at_selected_threshold": {
+    "threshold": 0.3,
+    "tp": 283,
+    "tn": 778,
+    "fp": 257,
+    "fn": 91,
+    "accuracy": 0.753,
+    "precision": 0.5241,
+    "recall": 0.7567,
+    "specificity": 0.7517,
+    "f1_score": 0.6193,
+    "roc_auc": 0.8426,
+    "pr_auc": 0.6369,
+    "fpr": 0.2483,
+    "fnr": 0.2433,
+    "balanced_accuracy": 0.7542,
+    "mcc": 0.4617
+  },
+  "error_summary": {
+    "TP": {
+      "count": 283,
+      "mean_tenure": 12.56,
+      "median_tenure": 6.0,
+      "mean_monthly_charges": 76.89,
+      "mean_total_charges": 1103.58
+    },
+    "TN": {
+      "count": 778,
+      "mean_tenure": 43.58,
+      "median_tenure": 49.0,
+      "mean_monthly_charges": 55.63,
+      "mean_total_charges": 2767.02
+    },
+    "FP": {
+      "count": 257,
+      "mean_tenure": 19.1,
+      "median_tenure": 16.0,
+      "mean_monthly_charges": 77.07,
+      "mean_total_charges": 1654.1
+    },
+    "FN": {
+      "count": 91,
+      "mean_tenure": 28.59,
+      "median_tenure": 24.0,
+      "mean_monthly_charges": 59.95,
+      "mean_total_charges": 2324.78
+    }
+  }
+}

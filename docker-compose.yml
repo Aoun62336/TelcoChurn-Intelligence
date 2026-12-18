@@ -1,0 +1,45 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: telcochurn-backend
+    restart: unless-stopped
+    environment:
+      TELCO_API_ENVIRONMENT: ${TELCO_API_ENVIRONMENT:-production}
+      TELCO_API_DEBUG: ${TELCO_API_DEBUG:-false}
+      TELCO_API_LOG_LEVEL: ${TELCO_API_LOG_LEVEL:-INFO}
+      TELCO_API_MAX_BATCH_SIZE: ${TELCO_API_MAX_BATCH_SIZE:-100}
+      TELCO_API_API_KEY: ${TELCO_API_API_KEY:-}
+      TELCO_API_RATE_LIMIT_PER_MINUTE: ${TELCO_API_RATE_LIMIT_PER_MINUTE:-120}
+      TELCO_API_CORS_ORIGINS: ${TELCO_API_CORS_ORIGINS:-["http://localhost","http://127.0.0.1"]}
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    networks:
+      - telco_net
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: ""
+    container_name: telcochurn-frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - telco_net
+
+networks:
+  telco_net:
+    driver: bridge

@@ -1,0 +1,163 @@
+{
+  "model_name": "TelcoChurn-LogisticRegression",
+  "model_version": "1.0.0",
+  "algorithm": "LogisticRegression",
+  "hyperparameters": {
+    "model_type": "LogisticRegression",
+    "C": 0.5,
+    "penalty": "l1",
+    "solver": "liblinear",
+    "class_weight": null,
+    "max_iter": 1000,
+    "random_state": 42
+  },
+  "decision_threshold": 0.3,
+  "artifact_filename": "model_pipeline.joblib",
+  "artifact_sha256": "476cc079b31723bde4e300e58573e12d05448f284e75e93a9c7052ffe503ddb5",
+  "raw_dataset_reference": "data/raw/WA_Fn-UseC_-Telco-Customer-Churn.csv",
+  "raw_dataset_sha256": "16320c9c1ec72448db59aa0a26a0b95401046bef5d02fd3aeb906448e3055e91",
+  "input_schema": {
+    "gender": {
+      "type": "categorical",
+      "allowed": [
+        "Female",
+        "Male"
+      ]
+    },
+    "SeniorCitizen": {
+      "type": "categorical",
+      "allowed": [
+        0,
+        1
+      ]
+    },
+    "Partner": {
+      "type": "categorical",
+      "allowed": [
+        "No",
+        "Yes"
+      ]
+    },
+    "Dependents": {
+      "type": "categorical",
+      "allowed": [
+        "No",
+        "Yes"
+      ]
+    },
+    "tenure": {
+      "type": "numeric",
+      "min": 0
+    },
+    "PhoneService": {
+      "type": "categorical",
+      "allowed": [
+        "No",
+        "Yes"
+      ]
+    },
+    "MultipleLines": {
+      "type": "categorical",
+      "allowed": [
+        "No",
+        "No phone service",
+        "Yes"
+      ]
+    },
+    "InternetService": {
+      "type": "categorical",
+      "allowed": [
+        "DSL",
+        "Fiber optic",
+        "No"
+      ]
+    },
+    "OnlineSecurity": {
+      "type": "categorical",
+      "allowed": [
+        "No",
+        "No internet service",
+        "Yes"
+      ]
+    },
+    "OnlineBackup": {
+      "type": "categorical",
+      "allowed": [
+        "No",
+        "No internet service",
+        "Yes"
+      ]
+    },
+    "DeviceProtection": {
+      "type": "categorical",
+      "allowed": [
+        "No",
+        "No internet service",
+        "Yes"
+      ]
+    },
+    "TechSupport": {
+      "type": "categorical",
+      "allowed": [
+        "No",
+        "No internet service",
+        "Yes"
+      ]
+    },
+    "StreamingTV": {
+      "type": "categorical",
+      "allowed": [
+        "No",
+        "No internet service",
+        "Yes"
+      ]
+    },
+    "StreamingMovies": {
+      "type": "categorical",
+      "allowed": [
+        "No",
+        "No internet service",
+        "Yes"
+      ]
+    },
+    "Contract": {
+      "type": "categorical",
+      "allowed": [
+        "Month-to-month",
+        "One year",
+        "Two year"
+      ]
+    },
+    "PaperlessBilling": {
+      "type": "categorical",
+      "allowed": [
+        "No",
+        "Yes"
+      ]
+    },
+    "PaymentMethod": {
+      "type": "categorical",
+      "allowed": [
+        "Bank transfer (automatic)",
+        "Credit card (automatic)",
+        "Electronic check",
+        "Mailed check"
+      ]
+    },
+    "MonthlyCharges": {
+      "type": "numeric",
+      "min": 0.0
+    },
+    "TotalCharges": {
+      "type": "numeric",
+      "min": 0.0
+    }
+  },
+  "environment": {
+    "python_version": "3.13.2",
+    "scikit_learn_version": "1.10.0",
+    "pandas_version": "3.1.2",
+    "joblib_version": "1.6.0"
+  },
+  "created_at_utc": "2026-12-17T09:52:38.342373+00:00"
+}

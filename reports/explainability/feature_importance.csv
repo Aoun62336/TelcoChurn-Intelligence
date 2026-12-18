@@ -1,0 +1,47 @@
+feature,coefficient,abs_coefficient,direction,feature_category,odds_ratio,rank
+cat__Contract_Two year,-1.297655,1.297655,decreases_churn,categorical,0.273172,1
+num__tenure,-1.201555,1.201555,decreases_churn,numerical,0.300726,2
+cat__Contract_One year,-0.661778,0.661778,decreases_churn,categorical,0.515933,3
+cat__PhoneService_Yes,-0.507685,0.507685,decreases_churn,categorical,0.601887,4
+num__TotalCharges,0.467909,0.467909,increases_churn,numerical,1.596651,5
+cat__DeviceProtection_No internet service,-0.461253,0.461253,decreases_churn,categorical,0.630493,6
+cat__OnlineSecurity_Yes,-0.446818,0.446818,decreases_churn,categorical,0.63966,7
+cat__TechSupport_Yes,-0.414197,0.414197,decreases_churn,categorical,0.66087,8
+cat__InternetService_Fiber optic,0.389549,0.389549,increases_churn,categorical,1.476316,9
+cat__PaperlessBilling_No,-0.373352,0.373352,decreases_churn,categorical,0.688423,10
+cat__PaymentMethod_Electronic check,0.317773,0.317773,increases_churn,categorical,1.374064,11
+num__MonthlyCharges,0.301261,0.301261,increases_churn,numerical,1.351562,12
+cat__OnlineSecurity_No internet service,-0.29953,0.29953,decreases_churn,categorical,0.741166,13
+cat__MultipleLines_No,-0.239569,0.239569,decreases_churn,categorical,0.786967,14
+cat__Dependents_Yes,-0.212818,0.212818,decreases_churn,categorical,0.808303,15
+cat__InternetService_DSL,-0.16134,0.16134,decreases_churn,categorical,0.851003,16
+cat__OnlineBackup_Yes,-0.161088,0.161088,decreases_churn,categorical,0.851217,17
+cat__SeniorCitizen_0,-0.151478,0.151478,decreases_churn,categorical,0.859437,18
+cat__StreamingTV_No,-0.087531,0.087531,decreases_churn,categorical,0.91619,19
+cat__PaymentMethod_Credit card (automatic),-0.086698,0.086698,decreases_churn,categorical,0.916954,20
+cat__StreamingMovies_Yes,0.0787,0.0787,increases_churn,categorical,1.081879,21
+cat__DeviceProtection_Yes,-0.074469,0.074469,decreases_churn,categorical,0.928237,22
+cat__PaymentMethod_Bank transfer (automatic),-0.055205,0.055205,decreases_churn,categorical,0.946291,23
+cat__OnlineBackup_No,0.050843,0.050843,increases_churn,categorical,1.052158,24
+cat__StreamingMovies_No,-0.034697,0.034697,decreases_churn,categorical,0.965898,25
+cat__StreamingTV_Yes,0.026951,0.026951,increases_churn,categorical,1.027318,26
+cat__Contract_Month-to-month,0.019147,0.019147,increases_churn,categorical,1.019332,27
+cat__OnlineSecurity_No,0.017605,0.017605,increases_churn,categorical,1.017761,28
+cat__gender_Female,-0.01538,0.01538,decreases_churn,categorical,0.984738,29
+cat__Partner_No,-0.010579,0.010579,decreases_churn,categorical,0.989477,30
+cat__PhoneService_No,0.0,0.0,zero,categorical,1.0,31
+cat__SeniorCitizen_1,0.0,0.0,zero,categorical,1.0,32
+cat__Partner_Yes,0.0,0.0,zero,categorical,1.0,33
+cat__Dependents_No,0.0,0.0,zero,categorical,1.0,34
+cat__gender_Male,0.0,0.0,zero,categorical,1.0,35
+cat__MultipleLines_No phone service,0.0,0.0,zero,categorical,1.0,36
+cat__InternetService_No,0.0,0.0,zero,categorical,1.0,37
+cat__MultipleLines_Yes,0.0,0.0,zero,categorical,1.0,38
+cat__TechSupport_No internet service,0.0,0.0,zero,categorical,1.0,39
+cat__TechSupport_No,0.0,0.0,zero,categorical,1.0,40
+cat__OnlineBackup_No internet service,0.0,0.0,zero,categorical,1.0,41
+cat__DeviceProtection_No,0.0,0.0,zero,categorical,1.0,42
+cat__StreamingMovies_No internet service,0.0,0.0,zero,categorical,1.0,43
+cat__StreamingTV_No internet service,0.0,0.0,zero,categorical,1.0,44
+cat__PaperlessBilling_Yes,0.0,0.0,zero,categorical,1.0,45
+cat__PaymentMethod_Mailed check,0.0,0.0,zero,categorical,1.0,46

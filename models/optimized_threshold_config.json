@@ -1,0 +1,5 @@
+{
+  "old_threshold": 0.6,
+  "new_threshold": 0.3,
+  "selection_criterion": "max_oof_f1_score"
+}

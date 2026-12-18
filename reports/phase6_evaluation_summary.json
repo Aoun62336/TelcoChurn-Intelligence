@@ -1,0 +1,131 @@
+{
+  "selected_threshold": 0.6,
+  "metrics_at_0_50": {
+    "threshold": 0.5,
+    "tp": 293,
+    "tn": 747,
+    "fp": 288,
+    "fn": 81,
+    "accuracy": 0.7381,
+    "precision": 0.5043,
+    "recall": 0.7834,
+    "specificity": 0.7217,
+    "f1_score": 0.6136,
+    "roc_auc": 0.8415,
+    "pr_auc": 0.6325,
+    "fpr": 0.2783,
+    "fnr": 0.2166,
+    "balanced_accuracy": 0.7526,
+    "mcc": 0.4531
+  },
+  "metrics_at_selected_threshold": {
+    "threshold": 0.6,
+    "tp": 264,
+    "tn": 810,
+    "fp": 225,
+    "fn": 110,
+    "accuracy": 0.7622,
+    "precision": 0.5399,
+    "recall": 0.7059,
+    "specificity": 0.7826,
+    "f1_score": 0.6118,
+    "roc_auc": 0.8415,
+    "pr_auc": 0.6325,
+    "fpr": 0.2174,
+    "fnr": 0.2941,
+    "balanced_accuracy": 0.7442,
+    "mcc": 0.4531
+  },
+  "error_summary": {
+    "TP": {
+      "count": 264,
+      "mean_tenure": 11.63,
+      "median_tenure": 5.5,
+      "mean_monthly_charges": 77.11,
+      "mean_total_charges": 1012.58
+    },
+    "TN": {
+      "count": 810,
+      "mean_tenure": 42.72,
+      "median_tenure": 48.0,
+      "mean_monthly_charges": 56.18,
+      "mean_total_charges": 2729.19
+    },
+    "FP": {
+      "count": 225,
+      "mean_tenure": 18.72,
+      "median_tenure": 15.0,
+      "mean_monthly_charges": 78.14,
+      "mean_total_charges": 1632.02
+    },
+    "FN": {
+      "count": 110,
+      "mean_tenure": 28.05,
+      "median_tenure": 24.0,
+      "mean_monthly_charges": 62.34,
+      "mean_total_charges": 2332.24
+    }
+  },
+  "top_10_coefficients": [
+    {
+      "feature": "num__tenure",
+      "coefficient": -1.1411,
+      "abs_coefficient": 1.1411,
+      "odds_ratio": 0.3195
+    },
+    {
+      "feature": "cat__Contract_Two year",
+      "coefficient": -0.7664,
+      "abs_coefficient": 0.7664,
+      "odds_ratio": 0.4647
+    },
+    {
+      "feature": "cat__InternetService_Fiber optic",
+      "coefficient": 0.7158,
+      "abs_coefficient": 0.7158,
+      "odds_ratio": 2.0457
+    },
+    {
+      "feature": "num__MonthlyCharges",
+      "coefficient": -0.6773,
+      "abs_coefficient": 0.6773,
+      "odds_ratio": 0.508
+    },
+    {
+      "feature": "cat__Contract_Month-to-month",
+      "coefficient": 0.663,
+      "abs_coefficient": 0.663,
+      "odds_ratio": 1.9406
+    },
+    {
+      "feature": "cat__InternetService_DSL",
+      "coefficient": -0.6177,
+      "abs_coefficient": 0.6177,
+      "odds_ratio": 0.5392
+    },
+    {
+      "feature": "num__TotalCharges",
+      "coefficient": 0.4744,
+      "abs_coefficient": 0.4744,
+      "odds_ratio": 1.607
+    },
+    {
+      "feature": "cat__StreamingMovies_Yes",
+      "coefficient": 0.2826,
+      "abs_coefficient": 0.2826,
+      "odds_ratio": 1.3265
+    },
+    {
+      "feature": "cat__DeviceProtection_No internet service",
+      "coefficient": -0.2703,
+      "abs_coefficient": 0.2703,
+      "odds_ratio": 0.7631
+    },
+    {
+      "feature": "cat__OnlineSecurity_No internet service",
+      "coefficient": -0.2703,
+      "abs_coefficient": 0.2703,
+      "odds_ratio": 0.7631
+    }
+  ]
+}

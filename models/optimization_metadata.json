@@ -1,0 +1,41 @@
+{
+  "train_rows": 5634,
+  "feature_count": 46,
+  "baseline_oof_metrics": {
+    "threshold": 0.6,
+    "tp": 1075,
+    "tn": 3330,
+    "fp": 809,
+    "fn": 420,
+    "accuracy": 0.7819,
+    "precision": 0.5706,
+    "recall": 0.7191,
+    "specificity": 0.8045,
+    "f1_score": 0.6363,
+    "roc_auc": 0.8455,
+    "pr_auc": 0.6569,
+    "fpr": 0.1955,
+    "fnr": 0.2809,
+    "balanced_accuracy": 0.7618,
+    "mcc": 0.49
+  },
+  "optimized_oof_metrics": {
+    "threshold": 0.3,
+    "tp": 1144,
+    "tn": 3173,
+    "fp": 966,
+    "fn": 351,
+    "accuracy": 0.7662,
+    "precision": 0.5422,
+    "recall": 0.7652,
+    "specificity": 0.7666,
+    "f1_score": 0.6347,
+    "roc_auc": 0.8452,
+    "pr_auc": 0.6589,
+    "fpr": 0.2334,
+    "fnr": 0.2348,
+    "balanced_accuracy": 0.7659,
+    "mcc": 0.4852
+  },
+  "total_combinations_evaluated": 54
+}
