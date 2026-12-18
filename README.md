@@ -15,6 +15,18 @@
 
 ---
 
+## Application Preview
+
+### Churn Intelligence Dashboard (`v1.0.0` Live Health & Benchmarks)
+
+![TelcoChurn Intelligence Dashboard](docs/assets/ui-dashboard.png)
+
+### Interactive 19-Feature Prediction & Risk Driver Explanation
+
+![TelcoChurn Prediction Result and Risk Drivers](docs/assets/ui-predictions.png)
+
+---
+
 ## Verified Model Performance
 
 | Evaluation Scope | Threshold | ROC-AUC | PR-AUC | Precision | Recall | F1-Score |
@@ -26,6 +38,10 @@
 - **Dataset:** IBM Telco Customer Churn (`7,043` rows × `21` columns; `26.54%` churn prevalence).
 - **Top Churn-Increasing Drivers:** `TotalCharges`, `InternetService: Fiber optic`, `PaymentMethod: Electronic check`.
 - **Top Churn-Decreasing Drivers:** `Contract: Two year`, `tenure`, `Contract: One year`.
+
+| Validation ROC Comparison (5-Fold CV) | Top 20 L1 Log-Odds Coefficients (`v1.0.0`) |
+| :---: | :---: |
+| ![Validation ROC Curve Comparison](docs/assets/validation-roc-comparison.png) | ![Top 20 Feature Coefficients](docs/assets/top-feature-coefficients.png) |
 
 ---
 
@@ -62,7 +78,7 @@ docker compose up -d
 TelcoChurn Intelligence/
 ├── .github/workflows/     # Automated CI (Ruff, Pytest, Oxlint, Vitest, Vite build)
 ├── data/                  # Raw & processed datasets
-├── docs/                  # Architecture, ML pipeline, & deployment guides
+├── docs/                  # Architecture, ML pipeline, deployment guides, & curated visuals
 ├── frontend/              # React 19 + Vite + TypeScript + Tailwind CSS v4
 ├── models/                # Packaged v1.0.0 pipeline & model config files
 ├── reports/               # Baseline & v1.0.0 holdout evaluation summaries

@@ -39,6 +39,8 @@ Key empirical churn patterns across all `7,043` records (statistical association
 - **v1.0.0 Holdout Confusion Matrix (`1,409` rows @ `0.30`):** `TP = 283`, `TN = 778`, `FP = 257`, `FN = 91` (`Balanced Accuracy = 0.7542`, `MCC = 0.4617`).
 - **Tracked Evaluation Summaries:** `reports/baseline_evaluation_summary.json` and `reports/v1_0_0_evaluation_summary.json`.
 
+![Validation ROC Curve Comparison](assets/validation-roc-comparison.png)
+
 ## 5. Explainability & Packaging
 
 - **L1 Sparsity:** `30` non-zero coefficients (`9` churn-increasing, `21` churn-decreasing) and `16` zeroed-out coefficients across the `46` transformed features.
@@ -46,6 +48,8 @@ Key empirical churn patterns across all `7,043` records (statistical association
 - **Top Churn-Decreasing Coefficients:** `cat__Contract_Two year` (`-1.2977`, OR `0.27`), `num__tenure` (`-1.2016`, OR `0.30`), `cat__Contract_One year` (`-0.6618`, OR `0.52`), `cat__PhoneService_Yes` (`-0.5077`, OR `0.60`).
 - **Exploratory Permutation Importance (PR-AUC drop):** `tenure` (`0.2577`), `Contract` (`0.0554`), `TotalCharges` (`0.0436`), `MonthlyCharges` (`0.0276`), `InternetService` (`0.0237`).
 - **Packaging (`models/packaged/v1.0.0/`):** Bundles the fitted preprocessor + L1 classifier (`model_pipeline.joblib`) with `manifest.json` storing hyperparameters, threshold `0.30`, `INPUT_SCHEMA`, environment versions, and SHA-256 checksums verified by `ChurnPredictor.from_package()`.
+
+![Top 20 Feature Coefficients](assets/top-feature-coefficients.png)
 
 ## 6. Reproducible CLI Scripts
 
