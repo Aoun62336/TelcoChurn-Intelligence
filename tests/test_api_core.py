@@ -8,8 +8,8 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
 from telco_churn.api.config import ApiSettings  # noqa: E402
-from telco_churn.api.main import app, create_app  # noqa: E402
-from telco_churn.models.inference import ChurnPredictor  # noqa: E402
+from telco_churn.api.main import _InMemoryRateLimiter, app, create_app  # noqa: E402
+from telco_churn.models.inference import ChurnPredictor, InputValidationError  # noqa: E402
 
 
 def _sample_customer() -> dict:
@@ -197,3 +197,32 @@ def test_api_key_authentication_and_rate_limiting() -> None:
     with TestClient(unlimited_app) as client:
         for _ in range(5):
             assert client.get("/api/v1/model/info").status_code == 200
+
+
+def test_rate_limiter_evicts_expired_timestamps(monkeypatch: MonkeyPatch) -> None:
+    """Verify timestamps older than 60s are evicted so quota recovers."""
+    now = 100.0
+    monkeypatch.setattr("telco_churn.api.main.time.monotonic", lambda: now)
+    limiter = _InMemoryRateLimiter(max_per_minute=2)
+
+    assert limiter.check("client-1") == (True, 0)
+    assert limiter.check("client-1") == (True, 0)
+    allowed, retry_after = limiter.check("client-1")
+    assert allowed is False
+    assert retry_after >= 1
+
+    now += 61.0
+    assert limiter.check("client-1") == (True, 0)
+
+
+def test_input_validation_error_handler_returns_422(monkeypatch: MonkeyPatch) -> None:
+    """Verify downstream InputValidationError is mapped cleanly to HTTP 422."""
+
+    def _raise_validation_error(self: ChurnPredictor, record: dict) -> dict:
+        raise InputValidationError("Domain validation failure")
+
+    monkeypatch.setattr(ChurnPredictor, "predict_one", _raise_validation_error)
+    with TestClient(create_app()) as client:
+        res = client.post("/api/v1/predict", json=_sample_customer())
+        assert res.status_code == 422
+        assert res.json() == {"detail": "Domain validation failure"}
