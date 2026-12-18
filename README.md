@@ -1,126 +1,160 @@
 # TelcoChurn Intelligence
 
-**Production-oriented Customer Churn Prediction Platform** powered by **L1 Logistic Regression**, **FastAPI**, and **React + TypeScript + Tailwind CSS**.
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+An explainable customer churn prediction platform powered by L1 Logistic Regression, FastAPI, and React. It predicts subscriber churn risk from 19 customer account attributes, explains each score in log-odds feature contributions, and serves a SHA-256-verified model bundle behind a hardened web UI and REST API.
 
 ---
 
-## Key Capabilities
+## Problem and Solution
 
-- **End-to-End ML Pipeline:** Reproducible data validation, EDA, leakage-free 5-fold cross-validation, hyperparameter tuning (`C=0.5`, L1, `liblinear`), and threshold optimization (`0.30`).
-- **Model Explainability:** Global log-odds coefficients, odds ratios, exploratory permutation importance, and live per-customer logit contribution drivers via `/api/v1/predict/explain`.
-- **Packaged Inference:** Versioned `models/packaged/v1.0.0/` pipeline with SHA-256 integrity verification, finite numeric guards, and strict 19-feature schema validation.
-- **FastAPI Backend:** Lifespan-loaded model serving `/health`, `/api/v1/model/info`, `/api/v1/predict`, `/api/v1/predict/explain`, and `/api/v1/predict/batch` (max batch `100`), with `.env` configuration support and request timing logs.
-- **React Dashboard & Prediction UI:** Live backend health/model status (including degraded-mode detection), verified holdout & CV benchmarks, an interactive **full 19-feature** churn prediction form with dependent service sync and risk driver charts, plus CSV/JSON batch scoring.
-- **Containerization & CI Ready:** Multi-stage `frontend/Dockerfile` (hardened Nginx reverse proxy), non-root `Dockerfile.backend`, `docker-compose.yml`, and GitHub Actions CI (`.github/workflows/ci.yml`).
+Telecom retention teams struggle to act on black-box churn scores that hide *why* a subscriber is at risk, while ad-hoc ML scripts often leak preprocessing statistics across validation splits and skip runtime artifact verification.
 
----
-
-## Application Preview
-
-### Churn Intelligence Dashboard (`v1.0.0` Live Health & Benchmarks)
-
-![TelcoChurn Intelligence Dashboard](docs/assets/ui-dashboard.png)
-
-### Interactive 19-Feature Prediction & Risk Driver Explanation
-
-![TelcoChurn Prediction Result and Risk Drivers](docs/assets/ui-predictions.png)
+TelcoChurn Intelligence solves both issues in one workflow:
+- **Statistical transparency:** An L1-regularized Logistic Regression model trained with nested 5-fold cross-validation (`PR-AUC 0.6589`, holdout `ROC-AUC 0.8426`) exposes both global coefficients and per-customer risk drivers.
+- **Production packaging:** The fitted preprocessor and classifier (`v1.0.0`) are bundled with `INPUT_SCHEMA`, threshold `0.30`, and SHA-256 checksums checked at API startup before serving requests.
 
 ---
 
-## Verified Model Performance
+## Key Features
 
-| Evaluation Scope | Threshold | ROC-AUC | PR-AUC | Precision | Recall | F1-Score |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Baseline Balanced L2 (Holdout Test, `1,409` rows)** | `0.60` | `0.8415` | `0.6325` | `0.5399` | `0.7059` | `0.6118` |
-| **Packaged v1.0.0 L1 (5-Fold OOF CV, `5,634` rows)** | `0.30` | `0.8452` | `0.6589` | `0.5422` | `0.7652` | `0.6347` |
-| **Packaged v1.0.0 L1 (Holdout Test, `1,409` rows)** | `0.30` | `0.8426` | `0.6369` | `0.5241` | `0.7567` | `0.6193` |
+- **Leakage-free ML pipeline:** Stratified 80/20 split (`5,634` train / `1,409` holdout test), zero-tenure `TotalCharges` rule, and in-fold `ColumnTransformer` preprocessing across `54` grid-search combinations.
+- **Recall-oriented thresholding (`0.30`):** Tuned on 5-fold out-of-fold probabilities to maximize F1 while catching `75.67%` of holdout churners (`TP = 283`, `FN = 91`).
+- **Global and individual explainability:** Inspect `30` non-zero L1 model drivers globally or retrieve reconciled per-customer logit contributors via `/api/v1/predict/explain`.
+- **SHA-256 integrity verification:** `ChurnPredictor.from_package()` verifies model checksums on server boot and degrades cleanly (`HTTP 503`) if artifacts are missing or altered.
+- **Validated FastAPI endpoints:** Enforces strict 19-feature schemas (`extra="forbid"`, `allow_inf_nan=False`), optional `X-API-Key` auth (`HTTP 401`), per-IP rate limiting (`HTTP 429`), and batch scoring up to `100` records.
+- **Interactive React workbench:** Live backend health monitoring, benchmark summary cards, a full 19-feature prediction form with dependent service sync, and CSV/JSON batch scoring.
+- **Container-ready stack:** Non-root Python API container paired with a multi-stage Nginx frontend reverse-proxying `/api/` and `/health`.
 
-- **Dataset:** IBM Telco Customer Churn (`7,043` rows × `21` columns; `26.54%` churn prevalence).
-- **Top Churn-Increasing Drivers:** `TotalCharges`, `InternetService: Fiber optic`, `PaymentMethod: Electronic check`.
-- **Top Churn-Decreasing Drivers:** `Contract: Two year`, `tenure`, `Contract: One year`.
+---
 
-| Validation ROC Comparison (5-Fold CV) | Top 20 L1 Log-Odds Coefficients (`v1.0.0`) |
+## Visual Demonstration
+
+### Live Dashboard (`v1.0.0` Health, Benchmarks & Global Drivers)
+
+![Churn Intelligence Dashboard showing healthy backend status, v1.0.0 holdout metrics, and global drivers](docs/assets/ui-dashboard.png)
+
+### Interactive Prediction & Logit Explanation Workbench
+
+![19-feature churn prediction form showing 70.79% churn probability and per-customer logit risk drivers](docs/assets/ui-predictions.png)
+
+| Validation ROC Comparison (5-Fold CV) | Top 20 L1 Features by Absolute Log-Odds (`v1.0.0`) |
 | :---: | :---: |
-| ![Validation ROC Curve Comparison](docs/assets/validation-roc-comparison.png) | ![Top 20 Feature Coefficients](docs/assets/top-feature-coefficients.png) |
+| ![Baseline vs optimized 5-fold validation ROC curves](docs/assets/validation-roc-comparison.png) | ![Top 20 global features ranked by absolute log-odds coefficient](docs/assets/top-feature-coefficients.png) |
 
 ---
 
-## Quick Start (Local Development)
+## Architecture and Working Flow
 
-Run commands from the repository root directory:
-
-### 1. Start the FastAPI Backend
-```powershell
-.\.venv\Scripts\python.exe -m uvicorn telco_churn.api.main:app --app-dir src --host 127.0.0.1 --port 8000 --reload
+```mermaid
+flowchart LR
+    U["Browser / Client"] -->|"HTTP / Nginx Proxy"| FE["React 19 + TypeScript UI"]
+    FE -->|"REST JSON (/api/v1/*)"| API["FastAPI Backend (Auth, Rate Limit, Pydantic)"]
+    API -->|"SHA-256 Verified Load"| PKG["Packaged Pipeline v1.0.0 (Threshold 0.30)"]
+    ML["Offline Pipeline (scripts + src)"] -->|"Trains, Tunes & Bundles"| PKG
+    DATA["IBM Telco CSV (data/raw)"] --> ML
 ```
 
-### 2. Start the React Frontend
+1. **Offline pipeline:** Training scripts clean the IBM Telco dataset (`7,043` rows), tune `LogisticRegression(C=0.5, penalty='l1', solver='liblinear')` via 5-fold CV, select threshold `0.30`, and write the versioned `v1.0.0` bundle.
+2. **Backend startup:** FastAPI loads environment config (`TELCO_API_*`), validates `model_pipeline.joblib` against `manifest.json`, and exposes `/health` and `/api/v1/*`.
+3. **Live inference:** Users submit single or batch customer profiles through the React UI (or directly via REST). Requests pass rate limiting, optional `X-API-Key` verification, and Pydantic validation before `ChurnPredictor` returns churn probability, binary decision, and top logit drivers.
+
+---
+
+## Technology Stack
+
+| Technology | Purpose in this project |
+| --- | --- |
+| Python 3.13 & scikit-learn | Preprocessing (`SimpleImputer`, `StandardScaler`, `OneHotEncoder`), L1 Logistic Regression, CV search, and `joblib` bundling |
+| FastAPI & Pydantic Settings | REST API factory, strict request/response schemas, `.env` loading, API key dependency, and exception handling |
+| Uvicorn | ASGI server running backend workers locally and in container builds |
+| React 19, TypeScript & Vite | Multi-page SPA (`Home`, `Dashboard`, `Predictions`) with responsive charts and batch file parsing |
+| Tailwind CSS v4 & Lucide Icons | Dashboard layout, form controls, status indicators, and risk bars |
+| Pytest, Ruff, Vitest, Oxlint & Playwright | Backend test suite (`100%` API coverage), linting/formatting, frontend tests, and live browser E2E checks |
+| Docker Compose & Nginx | Two-container production runtime with `/health` gating, reverse proxy, compression, and security headers |
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+- **Python** `>=3.11` (`3.13.2` used for packaged artifact serialization)
+- **Node.js** `>=22` and `npm`
+- **Docker** (optional, for containerized execution)
+
+### Installation and Configuration
+
 ```powershell
+# 1. Create virtual environment and install Python packages (from repo root)
+python -m venv .venv
+.\.venv\Scripts\pip.exe install -r requirements.txt
+.\.venv\Scripts\pip.exe install -e ".[dev,ml]"
+
+# 2. Install frontend dependencies
+cd frontend
+npm ci
+cd ..
+```
+
+Default configuration works out of the box. To customize API keys, CORS origins, batch limits, or Vite targets, copy `.env.example` to `.env` and `frontend/.env.example` to `frontend/.env`.
+
+### Run Locally or via Docker
+
+```powershell
+# Option A: Local development servers (run in two terminals from repo root)
+.\.venv\Scripts\python.exe -m uvicorn telco_churn.api.main:app --app-dir src --host 127.0.0.1 --port 8000 --reload
+
+# Terminal 2 — React UI (from repo root)
 cd frontend
 npm run dev
+
+# Option B: Production containers (UI at http://localhost, API proxied at /api)
+docker compose up --build -d
 ```
 
-- **Frontend UI:** `http://localhost:5173`
-- **Backend Health:** `http://127.0.0.1:8000/health`
-- **Swagger API Docs:** `http://127.0.0.1:8000/docs`
-
-### Docker Compose (Production)
-```powershell
-docker compose build
-docker compose up -d
-```
+- **Local UI:** `http://localhost:5173`
+- **Health & OpenAPI Docs:** `http://127.0.0.1:8000/health` · `http://127.0.0.1:8000/docs`
 
 ---
 
-## Project Structure
+## Usage
 
-```text
-TelcoChurn Intelligence/
-├── .github/workflows/     # Automated CI (Ruff, Pytest, Oxlint, Vitest, Vite build)
-├── data/                  # Raw & processed datasets
-├── docs/                  # Architecture, ML pipeline, deployment guides, & curated visuals
-├── frontend/              # React 19 + Vite + TypeScript + Tailwind CSS v4
-├── models/                # Packaged v1.0.0 pipeline & model config files
-├── reports/               # Baseline & v1.0.0 holdout evaluation summaries
-├── scripts/               # Reproducible ML & packaging CLI scripts
-├── src/telco_churn/       # Core ML pipeline & FastAPI backend
-├── tests/                 # Automated Pytest suite (ML & API)
-├── Dockerfile.backend     # Non-root production backend image
-├── docker-compose.yml     # Multi-service production orchestration
-├── pyproject.toml         # Package metadata, Ruff, & Pytest configuration
-└── requirements.txt       # Pinned backend runtime dependencies
+Open the **Predictions** view (`http://localhost:5173/predictions`) or call `/api/v1/predict/explain` directly to score and explain a customer profile:
+
+```bash
+curl -X POST http://127.0.0.1:8000/api/v1/predict/explain \
+  -H "Content-Type: application/json" \
+  -d '{
+    "gender": "Female", "SeniorCitizen": 0, "Partner": "No", "Dependents": "No",
+    "tenure": 12, "PhoneService": "Yes", "MultipleLines": "No",
+    "InternetService": "Fiber optic", "OnlineSecurity": "No", "OnlineBackup": "No",
+    "DeviceProtection": "No", "TechSupport": "No", "StreamingTV": "Yes",
+    "StreamingMovies": "Yes", "Contract": "Month-to-month", "PaperlessBilling": "Yes",
+    "PaymentMethod": "Electronic check", "MonthlyCharges": 85.0, "TotalCharges": 1020.0
+  }'
 ```
+
+For this profile, the `v1.0.0` model returns `prediction: 1` (`"Churn"`), `churn_probability: 0.707925`, and `decision_threshold: 0.30`, highlighting risk-increasing drivers (`tenure`, `InternetService: Fiber optic`, `PaymentMethod: Electronic check`) alongside risk-reducing offsets (`PhoneService: Yes`, `TotalCharges`).
 
 ---
 
-## Testing & Quality
+## Verification and Quality
 
-```powershell
-# Backend lint, formatting, & tests
-.\.venv\Scripts\python.exe -m ruff check .
-.\.venv\Scripts\python.exe -m ruff format --check .
-.\.venv\Scripts\python.exe -m pytest --cov=telco_churn.api --cov-report=term-missing
-
-# Frontend lint, unit tests, Prettier, build, & Playwright E2E (with live servers)
-cd frontend
-npm run lint
-npm run test
-npx prettier --check "src/**/*.{ts,tsx,css}"
-npm run build
-npx playwright test
-```
+| Area | Verified result |
+| --- | --- |
+| Backend tests & API coverage | `pytest`: `48 passed` (`35 passed, 13 deselected` in CI subset without local-artifact tests); `100%` coverage (`221/221` statements) across `telco_churn.api` |
+| Backend code checks | `ruff check .` passed; `ruff format --check .` clean (`45 files`); `pip check` found no broken requirements |
+| Frontend checks & build | `oxlint` passed (`0` warnings/errors on `15 files`); `vitest` (`4 passed`); Prettier check clean; `tsc -b && vite build` succeeded |
+| UI & container runtime | Playwright E2E (`1 passed`) verified live Dashboard & Predictions flows; Docker Compose returned `200` on UI, `/health`, and `/api/v1/predict` (`0.707925`); `0` secret matches found |
+| Model holdout benchmark (`v1.0.0`) | `1,409` untouched test rows @ `0.30`: `0.8426` ROC-AUC, `0.6369` PR-AUC, `75.67%` recall, `0.6193` F1 (`5,634`-row 5-fold OOF PR-AUC: `0.6589`) |
 
 ---
 
-## Documentation Index
+## Documentation and License
 
-- [Architecture & API Reference](docs/ARCHITECTURE.md)
+- [System Architecture & API Reference](docs/ARCHITECTURE.md)
 - [ML Pipeline, Optimization & Explainability](docs/ML_PIPELINE.md)
 - [Deployment, Configuration & Security](docs/DEPLOYMENT.md)
-
----
-
-## License
-
-Licensed under the [MIT License](LICENSE).
-
+- [Frontend Workspace Guide](frontend/README.md)
+- Licensed under the [MIT License](LICENSE).
