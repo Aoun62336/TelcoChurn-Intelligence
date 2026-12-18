@@ -1,11 +1,8 @@
 """Logistic Regression training and cross-validation utilities."""
 
-import json
 from collections.abc import Callable
-from pathlib import Path
 from typing import Any
 
-import joblib
 import numpy as np
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
@@ -14,18 +11,6 @@ from sklearn.pipeline import Pipeline
 
 DEFAULT_RANDOM_STATE = 42
 DEFAULT_MAX_ITER = 1000
-
-
-def load_processed_data(
-    processed_dir: Path,
-) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, dict[str, Any]]:
-    """Load Phase 4 preprocessed arrays and metadata."""
-    X_train = joblib.load(processed_dir / "X_train.joblib")
-    X_test = joblib.load(processed_dir / "X_test.joblib")
-    y_train = joblib.load(processed_dir / "y_train.joblib")
-    y_test = joblib.load(processed_dir / "y_test.joblib")
-    metadata = json.loads((processed_dir / "preprocessing_metadata.json").read_text("utf-8"))
-    return X_train, X_test, y_train, y_test, metadata
 
 
 def train_logistic_regression(

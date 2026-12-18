@@ -39,15 +39,15 @@ def test_saved_model_and_preprocessor_alignment() -> None:
     assert list(coef_df.columns) == ["feature", "coefficient", "abs_coefficient", "odds_ratio"]
 
 
-def test_phase6_evaluation_summary_exists() -> None:
-    """Verify Phase 6 and packaged v1.0.0 evaluation summaries exist and are valid."""
-    summary_path = PROJECT_ROOT / "reports" / "phase6_evaluation_summary.json"
+def test_evaluation_summaries_exist() -> None:
+    """Verify baseline and packaged v1.0.0 evaluation summaries exist and are valid."""
+    summary_path = PROJECT_ROOT / "reports" / "baseline_evaluation_summary.json"
     assert summary_path.exists()
     data = json.loads(summary_path.read_text("utf-8"))
     assert data["selected_threshold"] == 0.6
     assert 0.0 <= data["metrics_at_selected_threshold"]["roc_auc"] <= 1.0
 
-    v1_summary_path = PROJECT_ROOT / "reports" / "v1_0_0_test_evaluation_summary.json"
+    v1_summary_path = PROJECT_ROOT / "reports" / "v1_0_0_evaluation_summary.json"
     assert v1_summary_path.exists()
     v1_data = json.loads(v1_summary_path.read_text("utf-8"))
     assert v1_data["model_version"] == "1.0.0"

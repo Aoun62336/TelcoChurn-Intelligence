@@ -1,4 +1,4 @@
-"""Run Phase 8 model explainability, permutation importance, and local explanation."""
+"""Run model explainability, permutation importance, and local explanation."""
 
 import json
 import sys
@@ -29,7 +29,7 @@ FIGURES_DIR = PROJECT_ROOT / "reports" / "figures" / "explainability"
 
 
 def main() -> int:
-    """Execute Phase 8 explainability pipeline using Phase 7 optimized artifacts."""
+    """Execute explainability pipeline using saved optimized artifacts."""
     model = joblib.load(MODELS_DIR / "optimized_logistic_regression.joblib")
     preprocessor = joblib.load(MODELS_DIR / "optimized_preprocessor.joblib")
     model_config = json.loads((MODELS_DIR / "optimized_model_config.json").read_text("utf-8"))
@@ -93,7 +93,7 @@ def main() -> int:
 
     figures = generate_explainability_figures(coef_df, perm_df, FIGURES_DIR)
 
-    print("=== Phase 8 Explainability Complete ===")
+    print("=== Explainability Complete ===")
     print(f"Threshold          : {threshold:.2f}")
     print(
         f"Features           : {summary['total_features']} total, "

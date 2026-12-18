@@ -144,7 +144,7 @@ def generate_explainability_figures(
     perm_df: pd.DataFrame,
     figures_dir: Path,
 ) -> list[Path]:
-    """Generate all 7 Phase 8 explainability figures."""
+    """Generate all 7 model explainability figures."""
     import matplotlib
 
     matplotlib.use("Agg")

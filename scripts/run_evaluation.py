@@ -19,7 +19,7 @@ from telco_churn.data.splitting import (  # noqa: E402
 from telco_churn.evaluation.analysis import (  # noqa: E402
     analyze_prediction_errors,
     extract_feature_coefficients,
-    generate_phase6_figures,
+    generate_detailed_evaluation_figures,
 )
 from telco_churn.evaluation.metrics import compute_detailed_metrics  # noqa: E402
 from telco_churn.models.inference import ChurnPredictor  # noqa: E402
@@ -56,7 +56,7 @@ def main() -> int:
         X_test_raw, y_true, y_prob, threshold=selected_threshold
     )
 
-    figures = generate_phase6_figures(
+    figures = generate_detailed_evaluation_figures(
         y_true=y_true,
         y_prob=y_prob,
         threshold_df=val_thresholds_df,
@@ -74,7 +74,7 @@ def main() -> int:
         "error_summary": error_summary,
         "top_10_coefficients": coef_df.head(10).to_dict(orient="records"),
     }
-    (REPORTS_DIR / "phase6_evaluation_summary.json").write_text(
+    (REPORTS_DIR / "baseline_evaluation_summary.json").write_text(
         json.dumps(summary_payload, indent=2), encoding="utf-8"
     )
 
@@ -98,7 +98,7 @@ def main() -> int:
         "metrics_at_selected_threshold": pkg_metrics_selected,
         "error_summary": pkg_error_summary,
     }
-    (REPORTS_DIR / "v1_0_0_test_evaluation_summary.json").write_text(
+    (REPORTS_DIR / "v1_0_0_evaluation_summary.json").write_text(
         json.dumps(pkg_summary, indent=2), encoding="utf-8"
     )
 

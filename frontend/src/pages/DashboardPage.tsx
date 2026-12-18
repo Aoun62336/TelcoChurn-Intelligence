@@ -207,8 +207,8 @@ export function DashboardPage() {
             ))}
           </div>
           <p className="mt-3 text-xs text-slate-500">
-            Statistical associations from Phase 8; correlation does not imply
-            causation.
+            Statistical associations from the L1 Logistic Regression model;
+            correlation does not imply causation.
           </p>
         </Card>
 

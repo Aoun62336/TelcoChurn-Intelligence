@@ -95,3 +95,25 @@ docker compose down
 ### Known Production Limitations
 - **TLS/HTTPS Termination:** Containers serve plain HTTP (`80`/`8000`) because real CA certificates and private keys must never be committed to source control. Terminate HTTPS at an upstream load balancer or reverse proxy (e.g., Caddy, Traefik, AWS ALB, Cloudflare) in public deployments.
 - **Distributed Rate Limiting / User Auth:** In-memory rate limiting is per worker process (`--workers 2`); for multi-node or user-session auth, place behind an API gateway or Redis-backed limiter.
+
+---
+
+## 5. Testing & CI Commands
+
+```powershell
+# Python lint, formatting, and full local test suite
+.\.venv\Scripts\python.exe -m ruff check .
+.\.venv\Scripts\python.exe -m ruff format --check .
+.\.venv\Scripts\python.exe -m pytest --cov=telco_churn.api --cov-report=term-missing
+
+# CI subset (runs without gitignored raw CSV or intermediate models)
+.\.venv\Scripts\python.exe -m pytest -m "not requires_local_artifacts" --cov=telco_churn.api --cov-report=term-missing
+
+# Frontend lint, unit tests, Prettier check, production build, and Playwright E2E
+cd frontend
+npm run lint
+npm run test
+npx prettier --check "src/**/*.{ts,tsx,css}"
+npm run build
+npx playwright test
+```

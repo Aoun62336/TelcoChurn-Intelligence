@@ -1,4 +1,4 @@
-"""Package the Phase 7 optimized model and run illustrative inference checks."""
+"""Package the optimized model and run illustrative inference checks."""
 
 import json
 import sys
@@ -71,7 +71,7 @@ def main() -> int:
     single_pred = predictor.predict_one(likely_churn_customer)
     batch_preds = predictor.predict([likely_churn_customer, unlikely_churn_customer])
 
-    # Verify exact match with direct Phase 7 artifacts
+    # Verify exact match with direct optimized artifacts
     raw_model = joblib.load(DEFAULT_MODELS_DIR / "optimized_logistic_regression.joblib")
     raw_prep = joblib.load(DEFAULT_MODELS_DIR / "optimized_preprocessor.joblib")
     df_batch = pd.DataFrame([likely_churn_customer, unlikely_churn_customer])
@@ -79,7 +79,7 @@ def main() -> int:
     pkg_probs = np.array([r["churn_probability"] for r in batch_preds])
     max_diff = float(np.max(np.abs(direct_probs - pkg_probs)))
 
-    print("=== Phase 9 Model Packaging & Inference Complete ===")
+    print("=== Model Packaging & Inference Complete ===")
     print(f"Package dir        : {DEFAULT_PACKAGE_DIR}")
     print(f"Model & version    : {predictor.model_name} v{predictor.model_version}")
     print(f"Decision threshold : {predictor.threshold}")

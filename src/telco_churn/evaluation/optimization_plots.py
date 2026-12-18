@@ -1,4 +1,4 @@
-"""Visualization utilities for Phase 7 hyperparameter optimization."""
+"""Visualization utilities for hyperparameter optimization."""
 
 from pathlib import Path
 
@@ -28,7 +28,7 @@ def generate_optimization_figures(
     selected_threshold: float,
     figures_dir: Path,
 ) -> list[Path]:
-    """Generate all 8 Phase 7 optimization charts."""
+    """Generate all 8 hyperparameter optimization charts."""
     figures_dir.mkdir(parents=True, exist_ok=True)
     sns.set_theme(style="whitegrid")
     saved: list[Path] = []

@@ -1,4 +1,4 @@
-"""Run Phase 7 leakage-free hyperparameter optimization for Logistic Regression."""
+"""Run leakage-free hyperparameter optimization for Logistic Regression."""
 
 import json
 import sys
@@ -85,7 +85,7 @@ def main() -> int:
     opt_preprocessor = best_pipe.named_steps["preprocessor"]
     opt_model = best_pipe.named_steps["classifier"]
 
-    # 5. Save Phase 7 artifacts separately from Phase 5 baseline
+    # 5. Save optimized artifacts separately from baseline
     MODELS_DIR.mkdir(parents=True, exist_ok=True)
     joblib.dump(opt_model, MODELS_DIR / "optimized_logistic_regression.joblib")
     joblib.dump(opt_preprocessor, MODELS_DIR / "optimized_preprocessor.joblib")
@@ -138,7 +138,7 @@ def main() -> int:
         figures_dir=FIGURES_DIR,
     )
 
-    print("=== Phase 7 Optimization Complete ===")
+    print("=== Optimization Complete ===")
     print(f"Best params        : {opt_config}")
     print(f"Baseline OOF @0.60 : {baseline_oof_metrics}")
     print(f"Optimized OOF @{new_threshold:.2f}: {optimized_oof_metrics}")

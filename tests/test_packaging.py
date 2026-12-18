@@ -39,7 +39,7 @@ def _sample_record() -> dict:
 
 @pytest.mark.requires_local_artifacts
 def test_package_loads_and_matches_phase7_artifacts() -> None:
-    """Verify packaged pipeline loads with SHA-256 check and matches Phase 7."""
+    """Verify packaged pipeline loads with SHA-256 check and matches optimized artifacts."""
     predictor = ChurnPredictor.from_package(DEFAULT_PACKAGE_DIR)
     rec = _sample_record()
     pkg_res = predictor.predict_one(rec)

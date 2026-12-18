@@ -1,4 +1,4 @@
-"""Run the reproducible Phase 4 data preprocessing pipeline."""
+"""Run the reproducible data preprocessing pipeline."""
 
 import sys
 from pathlib import Path
@@ -56,7 +56,7 @@ def main() -> int:
         metadata=metadata,
     )
 
-    print("=== Phase 4 Preprocessing Complete ===")
+    print("=== Preprocessing Complete ===")
     print(f"Raw shape          : {diagnostics['raw_rows']} x {diagnostics['raw_columns']}")
     print(
         f"TotalCharges blanks: {diagnostics['total_charges_missing_count']} "

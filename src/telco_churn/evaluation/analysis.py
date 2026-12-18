@@ -1,4 +1,4 @@
-"""Error analysis, coefficient interpretation, and Phase 6 visualizations."""
+"""Error analysis, coefficient interpretation, and detailed evaluation visualizations."""
 
 from pathlib import Path
 from typing import Any
@@ -81,7 +81,7 @@ def analyze_prediction_errors(
     return df, summary
 
 
-def generate_phase6_figures(
+def generate_detailed_evaluation_figures(
     y_true: np.ndarray,
     y_prob: np.ndarray,
     threshold_df: pd.DataFrame,

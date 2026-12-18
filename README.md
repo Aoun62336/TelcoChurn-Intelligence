@@ -62,13 +62,13 @@ docker compose up -d
 TelcoChurn Intelligence/
 ├── .github/workflows/     # Automated CI (Ruff, Pytest, Oxlint, Vitest, Vite build)
 ├── data/                  # Raw & processed datasets
-├── docs/                  # Architecture, ML pipeline, deployment, & verification guides
+├── docs/                  # Architecture, ML pipeline, & deployment guides
 ├── frontend/              # React 19 + Vite + TypeScript + Tailwind CSS v4
-├── models/                # Baseline, optimized, and packaged (v1.0.0) artifacts
-├── reports/               # Evaluation summaries, explainability outputs, & figures
+├── models/                # Packaged v1.0.0 pipeline & model config files
+├── reports/               # Baseline & v1.0.0 holdout evaluation summaries
 ├── scripts/               # Reproducible ML & packaging CLI scripts
 ├── src/telco_churn/       # Core ML pipeline & FastAPI backend
-├── tests/                 # Automated Pytest suite
+├── tests/                 # Automated Pytest suite (ML & API)
 ├── Dockerfile.backend     # Non-root production backend image
 ├── docker-compose.yml     # Multi-service production orchestration
 ├── pyproject.toml         # Package metadata, Ruff, & Pytest configuration
@@ -85,11 +85,13 @@ TelcoChurn Intelligence/
 .\.venv\Scripts\python.exe -m ruff format --check .
 .\.venv\Scripts\python.exe -m pytest --cov=telco_churn.api --cov-report=term-missing
 
-# Frontend lint, unit tests, & production build
+# Frontend lint, unit tests, Prettier, build, & Playwright E2E (with live servers)
 cd frontend
 npm run lint
 npm run test
+npx prettier --check "src/**/*.{ts,tsx,css}"
 npm run build
+npx playwright test
 ```
 
 ---
@@ -99,4 +101,10 @@ npm run build
 - [Architecture & API Reference](docs/ARCHITECTURE.md)
 - [ML Pipeline, Optimization & Explainability](docs/ML_PIPELINE.md)
 - [Deployment, Configuration & Security](docs/DEPLOYMENT.md)
-- [Verification & Benchmarks](docs/VERIFICATION.md)
+
+---
+
+## License
+
+Licensed under the [MIT License](LICENSE).
+

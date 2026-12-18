@@ -36,7 +36,7 @@ def test_tuning_pipeline_fits_and_predicts_valid_probs() -> None:
 
 @pytest.mark.requires_local_artifacts
 def test_optimized_artifacts_load_and_predict() -> None:
-    """Verify saved Phase 7 optimized artifacts load and align."""
+    """Verify saved optimized artifacts load and align."""
     model = joblib.load(MODELS_DIR / "optimized_logistic_regression.joblib")
     prep = joblib.load(MODELS_DIR / "optimized_preprocessor.joblib")
     cfg = json.loads((MODELS_DIR / "optimized_model_config.json").read_text("utf-8"))

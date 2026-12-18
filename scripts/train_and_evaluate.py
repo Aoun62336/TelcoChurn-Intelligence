@@ -36,7 +36,7 @@ FIGURES_DIR = PROJECT_ROOT / "reports" / "figures" / "modeling"
 
 
 def main() -> int:
-    """Run Phase 5 training, leakage-free validation, threshold tuning, and test evaluation."""
+    """Run baseline training, leakage-free validation, threshold tuning, and test evaluation."""
     X_raw, y_raw, _ = load_and_clean_raw(RAW_PATH)
     X_train_raw, X_test_raw, y_train, y_test = stratified_split(
         X_raw, y_raw, test_size=DEFAULT_TEST_SIZE, random_state=DEFAULT_RANDOM_STATE
@@ -141,7 +141,7 @@ def main() -> int:
         figures_dir=FIGURES_DIR,
     )
 
-    print("=== Phase 5 Model Training & Evaluation Complete ===")
+    print("=== Baseline Model Training & Evaluation Complete ===")
     print(f"Selected candidate : {best_name} (class_weight={selected_cw})")
     print(f"Selected threshold : {selected_threshold:.2f}")
     print(f"Test ROC-AUC       : {test_selected['roc_auc']:.4f}")

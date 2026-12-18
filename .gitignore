@@ -43,15 +43,21 @@ htmlcov/
 *.pem
 *.key
 
-# Data & intermediate trained models (packaged v1.0.0 remains tracked)
+# Data, intermediate models, and locally generated figures/reports (packaged v1.0.0 remains tracked)
 data/raw/*.csv
 data/raw/*.parquet
 data/processed/*.csv
 data/processed/*.parquet
 data/processed/*.joblib
+data/processed/*.json
 models/*.joblib
 models/*.pkl
 models/*.onnx
+models/*.csv
+models/evaluation_metrics.json
+models/*_metadata.json
+reports/figures/
+reports/explainability/
 
 # Node / Frontend
 frontend/node_modules/

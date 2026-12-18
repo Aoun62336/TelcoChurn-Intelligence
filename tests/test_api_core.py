@@ -67,7 +67,7 @@ def test_model_info_matches_manifest() -> None:
 
 
 def test_single_prediction_and_explanation_match_phase9() -> None:
-    """Verify /api/v1/predict and /api/v1/predict/explain match Phase 9 ChurnPredictor."""
+    """Verify /api/v1/predict and /api/v1/predict/explain match direct ChurnPredictor."""
     rec = _sample_customer()
     predictor = ChurnPredictor.from_package()
     direct = predictor.predict_one(rec)

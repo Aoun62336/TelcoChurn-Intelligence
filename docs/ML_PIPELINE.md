@@ -9,7 +9,7 @@
 
 ## 2. Exploratory Insights (Summary)
 
-Key empirical churn patterns across all `7,043` records (correlation, not causation):
+Key empirical churn patterns across all `7,043` records (statistical associations, not causal claims):
 - **Tenure:** Churned median `10.0` months (mean `17.98`) vs. retained median `38.0` months (mean `37.57`).
 - **Contract:** Month-to-month `42.71%` churn vs. One year `11.27%` vs. Two year `2.83%`.
 - **Payment Method:** Electronic check `45.29%` vs. Mailed check `19.11%`, Bank transfer `16.71%`, Credit card `15.24%`.
@@ -24,12 +24,20 @@ Key empirical churn patterns across all `7,043` records (correlation, not causat
   - Categorical (`16` features): `SimpleImputer(strategy="most_frequent")` → `OneHotEncoder(handle_unknown="ignore", sparse_output=False)`.
 - All cross-validation loops nest preprocessing inside each fold so validation folds never influence imputation medians, scaling statistics, or category vocabularies.
 
-## 4. Model Optimization & Thresholding
+## 4. Model Optimization & Evaluation Benchmarks
 
-- **Baseline Model (Phase 5/6):** `LogisticRegression(C=1.0, penalty='l2', solver='lbfgs', class_weight='balanced', random_state=42)` with threshold `0.60`.
-- **Hyperparameter Search (Phase 7):** `GridSearchCV` across `54` solver-compatible combinations (`C`, L1/L2 penalty, `liblinear`/`lbfgs`, `class_weight` in `{None, "balanced"}`) via 5-fold `StratifiedKFold` on `X_train_raw`, optimizing PR-AUC (`average_precision`).
-- **Selected Production Model (`v1.0.0`):** `LogisticRegression(C=0.5, penalty='l1', solver='liblinear', class_weight=None, max_iter=1000, random_state=42)`.
-- **Decision Threshold (`0.30`):** Selected from 5-fold out-of-fold probabilities to maximize F1-score while prioritizing high churn recall.
+- **Baseline Model:** `LogisticRegression(C=1.0, penalty='l2', solver='lbfgs', class_weight='balanced', random_state=42)` at threshold `0.60`.
+- **Hyperparameter Search:** `GridSearchCV` across `54` solver-compatible combinations (`C`, L1/L2 penalty, `liblinear`/`lbfgs`, `class_weight` in `{None, "balanced"}`) via 5-fold `StratifiedKFold` on `X_train_raw`, optimizing PR-AUC (`average_precision`).
+- **Production Model (`v1.0.0`):** `LogisticRegression(C=0.5, penalty='l1', solver='liblinear', class_weight=None, max_iter=1000, random_state=42)` with threshold `0.30` (maximizing validation F1 while prioritizing churn recall).
+
+| Evaluation Scope | Threshold | ROC-AUC | PR-AUC | Accuracy | Precision | Recall | F1-Score |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Baseline L2 Balanced (Holdout Test, `1,409` rows)** | `0.60` | `0.8415` | `0.6325` | `0.7622` | `0.5399` | `0.7059` | `0.6118` |
+| **Packaged v1.0.0 L1 (5-Fold OOF CV, `5,634` rows)** | `0.30` | `0.8452` | `0.6589` | `0.7662` | `0.5422` | `0.7652` | `0.6347` |
+| **Packaged v1.0.0 L1 (Holdout Test, `1,409` rows)** | `0.30` | `0.8426` | `0.6369` | `0.7530` | `0.5241` | `0.7567` | `0.6193` |
+
+- **v1.0.0 Holdout Confusion Matrix (`1,409` rows @ `0.30`):** `TP = 283`, `TN = 778`, `FP = 257`, `FN = 91` (`Balanced Accuracy = 0.7542`, `MCC = 0.4617`).
+- **Tracked Evaluation Summaries:** `reports/baseline_evaluation_summary.json` and `reports/v1_0_0_evaluation_summary.json`.
 
 ## 5. Explainability & Packaging
 
@@ -41,7 +49,7 @@ Key empirical churn patterns across all `7,043` records (correlation, not causat
 
 ## 6. Reproducible CLI Scripts
 
-Run from the repository root (requires the raw CSV in `data/raw/`):
+Run from the repository root (requires the raw CSV in `data/raw/`; charts and detailed explainability exports write to gitignored `reports/figures/` and `reports/explainability/`):
 
 ```powershell
 .\.venv\Scripts\python.exe scripts\validate_dataset.py

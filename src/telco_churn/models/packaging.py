@@ -32,7 +32,7 @@ def package_optimized_model(
     package_dir: Path = DEFAULT_PACKAGE_DIR,
     raw_dataset_path: Path = DEFAULT_RAW_DATASET,
 ) -> Path:
-    """Package existing Phase 7 optimized model and preprocessor without refitting."""
+    """Package existing optimized model and preprocessor without refitting."""
     model = joblib.load(models_dir / "optimized_logistic_regression.joblib")
     preprocessor = joblib.load(models_dir / "optimized_preprocessor.joblib")
     model_config = json.loads((models_dir / "optimized_model_config.json").read_text("utf-8"))
